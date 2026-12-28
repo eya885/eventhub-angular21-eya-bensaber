@@ -1,59 +1,60 @@
-# EventhubEyaBensaber
+# EventHub — Mini-projet Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.30.
+Application web qui permet de consulter les événements d'une association étudiante (ateliers, conférences, sport, rencontres), de les filtrer par catégorie, de voir leur détail et de gérer une liste de favoris. Les données sont définies dans le code TypeScript : aucune API ni base de données.
 
-## Development server
+**Auteur :** Eya Ben Saber
 
-To start a local development server, run:
+## Versions utilisées
+
+- Angular : ^21.2.0
+- Node.js : 22 ou plus
+- npm : 10 ou plus
+
+## Installation et lancement
 
 ```bash
+git clone URL_DU_DEPOT
+cd eventhub-eya-bensaber
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Puis ouvrir http://localhost:4200
 
-## Code scaffolding
+## Structure des composants
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Header** : titre de l'application et menu de navigation.
+- **EventList** : liste des événements, filtre par catégorie et favoris (signals).
+- **EventCard** : carte d'un événement, signale au parent le clic sur « favori ».
+- **EventDetails** : détail d'un événement choisi via l'URL `/events/:id`.
+- **About** : page de présentation, chargée en lazy loading.
+- **NotFound** : page affichée quand l'URL ne correspond à aucune route.
 
-```bash
-ng generate component component-name
-```
+## Routes
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| URL | Composant |
+|---|---|
+| `/` | redirection vers `/events` |
+| `/events` | EventList |
+| `/events/:id` | EventDetails |
+| `/about` | About (lazy loading avec `loadComponent`) |
+| `**` | NotFound |
 
-```bash
-ng generate --help
-```
+## Fonctionnalités réalisées
 
-## Building
+- Liste avec `@for` (`track`) et message `@empty`
+- Carte : `input()`, `output()`, pipes `date`, `currency`, `uppercase`
+- Favoris avec `update()` et compteur `computed()`
+- Filtre par catégorie avec un signal
+- Routage : redirection, route paramétrée, `routerLink`, `routerLinkActive`, page 404
+- Détail via `input()` et `withComponentInputBinding()`
+- Lazy loading de la page About
+- Interface responsive
 
-To build the project run:
+## Captures d'écran
 
-```bash
-ng build
-```
+Ajouter ici vos captures (dossier `captures/`).
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Limites
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les favoris sont remis à zéro quand on change de page (ils sont stockés dans EventList).

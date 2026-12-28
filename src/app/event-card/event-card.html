@@ -1,1 +1,30 @@
-<p>event-card works!</p>
+<article class="carte">
+  <img [src]="event().imageUrl" [alt]="event().title" />
+
+  <div class="corps">
+    <span class="categorie">{{ event().category | uppercase }}</span>
+    <h3>{{ event().title }}</h3>
+
+    <p class="infos">📅 {{ event().date | date:'dd/MM/yyyy' }} · 📍 {{ event().place }}</p>
+
+    <p class="infos">
+      @if (event().price === 0) {
+        <span class="gratuit">Gratuit</span>
+      } @else {
+        <span class="prix">{{ event().price | currency:'TND':'symbol':'1.0-0' }}</span>
+      }
+    </p>
+
+    <div class="actions">
+      <a class="lien" [routerLink]="['/events', event().id]">Voir les détails</a>
+
+      <button class="btn-fav" [class.active]="estFavori()" (click)="toggleFavori.emit(event().id)">
+        @if (estFavori()) {
+          ★ Retirer des favoris
+        } @else {
+          ☆ Ajouter aux favoris
+        }
+      </button>
+    </div>
+  </div>
+</article>

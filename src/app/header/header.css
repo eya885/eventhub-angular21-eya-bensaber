@@ -18,3 +18,8 @@
 }
 .menu a:hover { background: rgba(255, 255, 255, 0.2); }
 .menu a.active { background: white; color: #1c4e9d; font-weight: bold; }
+
+@media (max-width: 600px) {
+  .entete { justify-content: center; text-align: center; padding: 12px; }
+  .logo { font-size: 1.25rem; }
+}
