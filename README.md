@@ -50,3 +50,21 @@ Puis ouvrir http://localhost:4200
 - Détail via `input()` et `withComponentInputBinding()`
 - Lazy loading de la page About
 - Interface responsive
+
+## Captures d'écran
+
+Liste des événements avec favoris :
+
+![Liste des événements](captures/liste.png)
+
+Filtre par catégorie (Sport) :
+
+![Filtre par catégorie](captures/filtre.png)
+
+Détail d'un événement :
+
+![Détail d'un événement](captures/detail.png)
+
+Version téléphone :
+
+![Version téléphone](captures/mobile.png)

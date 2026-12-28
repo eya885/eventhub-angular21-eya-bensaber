@@ -1,3 +1,27 @@
-.introuvable { text-align: center; padding: 60px 16px; }
-.introuvable h2 { font-size: 4rem; margin: 0; color: #c81e3a; }
-.introuvable a { color: #1c4e9d; font-weight: bold; }
+.introuvable {
+  text-align: center;
+  padding: 64px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--ombre);
+}
+.introuvable h2 {
+  font-size: 6rem;
+  margin: 0;
+  background: linear-gradient(135deg, var(--rouge), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.introuvable p { color: var(--gris); font-size: 1.2rem; }
+.introuvable a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 24px;
+  border-radius: 24px;
+  background: var(--principal);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+.introuvable a:hover { background: var(--principal-fonce); transform: translateY(-2px); }
